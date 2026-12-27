@@ -1,0 +1,36 @@
+contract:
+  name: orders
+  version: 1
+  description: Customer order transactions
+
+columns:
+  order_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 999999999
+
+  customer_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 99999999
+
+  order_amount:
+    type: number
+    nullable: false
+    min: 0.01
+    max: 1000000
+
+  order_status:
+    type: string
+    nullable: false
+    allowed_values:
+      - pending
+      - shipped
+      - delivered
+      - cancelled
+
+  order_date:
+    type: date
+    nullable: false

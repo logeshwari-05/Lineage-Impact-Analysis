@@ -1,0 +1,40 @@
+contract:
+  name: payments
+  version: 1
+  description: Payment transaction data
+
+columns:
+  payment_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 999999999
+
+  order_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 999999999
+
+  payment_amount:
+    type: number
+    nullable: false
+    min: 0.01
+    max: 1000000
+
+  payment_method:
+    type: string
+    nullable: false
+    allowed_values:
+      - card
+      - upi
+      - net_banking
+      - cash
+
+  payment_status:
+    type: string
+    nullable: false
+    allowed_values:
+      - success
+      - failed
+      - pending

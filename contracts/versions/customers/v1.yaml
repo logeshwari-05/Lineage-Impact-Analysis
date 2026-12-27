@@ -1,0 +1,36 @@
+contract:
+  name: customers
+  version: 1
+  description: Customer master data contract
+
+columns:
+  customer_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 99999999
+
+  customer_name:
+    type: string
+    nullable: false
+    min_length: 2
+    max_length: 100
+
+  email:
+    type: string
+    nullable: false
+    pattern: "^[^@]+@[^@]+\\.[^@]+$"
+
+  age:
+    type: integer
+    nullable: true
+    min: 18
+    max: 100
+
+  status:
+    type: string
+    nullable: false
+    allowed_values:
+      - active
+      - inactive
+      - blocked

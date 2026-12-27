@@ -1,0 +1,39 @@
+contract:
+  name: employees
+  version: 1
+  description: Employee master data
+
+columns:
+  employee_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 999999
+
+  employee_name:
+    type: string
+    nullable: false
+    min_length: 2
+    max_length: 100
+
+  department:
+    type: string
+    nullable: false
+    allowed_values:
+      - engineering
+      - finance
+      - sales
+      - hr
+      - operations
+
+  salary:
+    type: number
+    nullable: false
+    min: 10000
+    max: 10000000
+
+  experience_years:
+    type: integer
+    nullable: false
+    min: 0
+    max: 50

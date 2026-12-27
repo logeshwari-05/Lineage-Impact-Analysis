@@ -1,0 +1,38 @@
+contract:
+  name: products
+  version: 1
+  description: Product catalog data
+
+columns:
+  product_id:
+    type: integer
+    nullable: false
+    min: 1
+    max: 99999999
+
+  product_name:
+    type: string
+    nullable: false
+    min_length: 2
+    max_length: 150
+
+  category:
+    type: string
+    nullable: false
+    allowed_values:
+      - electronics
+      - clothing
+      - groceries
+      - furniture
+
+  price:
+    type: number
+    nullable: false
+    min: 0.01
+    max: 500000
+
+  stock_quantity:
+    type: integer
+    nullable: false
+    min: 0
+    max: 100000
